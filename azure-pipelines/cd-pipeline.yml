@@ -1,0 +1,25 @@
+# CD Pipeline: Deploy to Azure
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - src/*
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.10'
+
+- script: |
+    pip install -r src/app/requirements.txt
+  displayName: 'Install dependencies'
+
+- script: |
+    echo "Deploying to Azure App Service..."
+    # Add your deployment commands here (e.g., `az webapp up`)
+  displayName: 'Deploy to Azure'

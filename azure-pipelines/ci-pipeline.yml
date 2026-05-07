@@ -1,0 +1,36 @@
+# CI Pipeline: Build and Test
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    exclude:
+      - docs/*
+      - README.md
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  python.version: '3.10'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: $(python.version)
+  displayName: 'Use Python $(python.version)'
+
+- script: |
+    python -m pip install --upgrade pip
+    pip install -r src/app/requirements.txt
+  displayName: 'Install dependencies'
+
+- script: |
+    python -m pytest src/tests/ --junitxml=test-results.xml
+  displayName: 'Run tests'
+
+- task: PublishTestResults@2
+  condition: succeededOrFailed()
+  inputs:
+    testResultsFiles: '**/test-results.xml'
+    testRunTitle: 'Python $(python.version)'
