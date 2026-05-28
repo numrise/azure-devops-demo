@@ -1,13 +1,15 @@
-# Azure DevOps Demo Repository
+# Azure DevOps Demo
 
-A **GitHub repository** demonstrating the key features of **Azure DevOps**, including:
+Demonstration of the key features of [Azure DevOps](https://azure.microsoft.com/en-us/products/devops), including:
+
 - **Azure Pipelines** (CI/CD)
 - **Azure Boards** (Work Item Tracking)
 - **Azure Artifacts** (Package Management)
 - **Azure Test Plans** (Testing)
 - **Azure Repos** (Optional: Git repositories in Azure DevOps)
 
-## 📌 Repository Structure
+## Repository Structure
+
    Directory          | Purpose                                                                 |
  |--------------------|-------------------------------------------------------------------------|
  | `azure-pipelines/` | YAML files for Azure Pipelines (CI/CD)                                  |
@@ -16,26 +18,27 @@ A **GitHub repository** demonstrating the key features of **Azure DevOps**, incl
  | `scripts/`         | Helper scripts for setup and deployment                                 |
  | `.azure/`          | Azure DevOps-specific files (e.g., pipeline templates, board templates) |
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
+
 - [Azure DevOps Account](https://azure.microsoft.com/en-us/services/devops/)
 - [GitHub Account](https://github.com/)
 - [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) (optional)
 
 ### Setup
 
-### Fork/Clone this repo
+### Clone this repo
 
 ```bash
-git clone https://github.com/your-username/azure-devops-demo.git
+git clone https://github.com/numrise/azure-devops-demo.git
 cd azure-devops-demo
 ```
 
 ### Connect to Azure DevOps
 
 - Go to your Azure DevOps organization.
-- Create a new project (e.g., `AzureDevOpsDemo`).
+- Create a new project (e.g., `Demo`).
 - Go to Project Settings > Service Connections > New Service Connection.
 - Select GitHub and authorize the connection to your GitHub repo.
 
@@ -45,6 +48,3 @@ cd azure-devops-demo
 - Select GitHub as the source.
 - Choose your repository and branch (e.g., `main`).
 - Use the YAML files in `azure-pipelines/` to define your pipeline.
-
-
-
