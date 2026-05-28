@@ -1,4 +1,6 @@
 # CD Pipeline: Deploy to Azure
+name: 'CD - Deploy - $(Date:yyyyMMdd).$(Rev:r)'
+
 trigger:
   branches:
     include:

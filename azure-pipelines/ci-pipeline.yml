@@ -1,4 +1,6 @@
 # CI Pipeline: Build and Test
+name: 'CI - Build and Test - $(Date:yyyyMMdd).$(Rev:r)'
+
 trigger:
   branches:
     include:
