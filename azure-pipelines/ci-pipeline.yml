@@ -28,6 +28,8 @@ steps:
 - script: |
     python -m pytest src/tests/ --junitxml=test-results.xml
   displayName: 'Run tests'
+  env:
+    PYTHONPATH: $(System.DefaultWorkingDirectory)/src
 
 - task: PublishTestResults@2
   condition: succeededOrFailed()
